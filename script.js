@@ -5,6 +5,12 @@ if (!document.currentScript || !document.currentScript.src) {
 
 async function generateFlag() {
 
+    if (location.protocol !== "http:" && location.protocol !== "https:") {
+        const o = document.getElementById("output");
+        o.innerText = "Spusťte stránku přes HTTP server.";
+        return;
+    }
+
     function c() {
         return [88,72,84,85,73,80,52,50,57,71,82]
             .map(x => String.fromCharCode(x))
@@ -26,11 +32,9 @@ async function generateFlag() {
     const o = document.getElementById("output");
     o.innerText = f;
 
-    if (location.protocol === "http:" || location.protocol === "https:") {
-        const e = document.createElement("div");
-        e.innerText = "👍";
-        e.style.fontSize = "40px";
-        o.appendChild(document.createElement("br"));
-        o.appendChild(e);
-    }
+    const e = document.createElement("div");
+    e.innerText = "👍";
+    e.style.fontSize = "40px";
+    o.appendChild(document.createElement("br"));
+    o.appendChild(e);
 }
